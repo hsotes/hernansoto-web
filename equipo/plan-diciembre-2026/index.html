@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Plan comercial diciembre</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: una columna; pestañas Nadia / Hernán / Plan general; cada día es un bloque con tareas tildables */
+:root{
+  --bg:#ffffff; --fg:#2C2F36; --muted:#5f636b; --soft:#85888F; --line:#d9dbe0; --panel:#f3f4f6;
+  --accent:#FF0000; --accent-fg:#d40000; --band:#2C2F36; --band-fg:#ffffff; --band-muted:#C0C3CA; --ok:#1d7a46;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1f2126; --fg:#eceef1; --muted:#b4b7be; --soft:#A0A3AA; --line:#3a3d45; --panel:#2a2d34;
+  --accent:#FF0000; --accent-fg:#ff5a5a; --band:#2C2F36; --band-fg:#ffffff; --band-muted:#C0C3CA; --ok:#5fd08f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1f2126; --fg:#eceef1; --muted:#b4b7be; --soft:#A0A3AA; --line:#3a3d45; --panel:#2a2d34;
+  --accent:#FF0000; --accent-fg:#ff5a5a; --band:#2C2F36; --band-fg:#ffffff; --band-muted:#C0C3CA; --ok:#5fd08f; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.5}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.hero{background:var(--band);color:var(--band-fg);border-bottom:6px solid var(--accent);
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2rem);padding-bottom:1.6rem}
+.eyebrow{font-size:.76rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--band-muted)}
+h1{font-size:clamp(1.7rem,5vw,2.5rem);line-height:1.12;margin:.35rem 0 .6rem;font-weight:800;text-wrap:balance}
+h1 span{color:var(--band-muted)}
+.lead{max-width:62ch;color:var(--band-muted);margin:0}
+.lead b{color:var(--band-fg)}
+nav.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--band)}
+nav.tabs .wrap{display:flex;gap:4px;overflow-x:auto}
+nav.tabs a{flex:0 0 auto;padding:14px 14px 12px;font-weight:700;color:var(--muted);text-decoration:none;border-bottom:3px solid transparent;font-size:.98rem}
+nav.tabs a[aria-current="page"]{color:var(--fg);border-bottom-color:var(--accent)}
+nav.tabs a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+main{padding-block:1.2rem 3rem}
+h2{font-size:1.35rem;margin:1.6rem 0 .3rem;font-weight:800;text-wrap:balance}
+h3{font-size:1.05rem;margin:1.2rem 0 .4rem;font-weight:700}
+.sub{color:var(--muted);margin:0 0 1rem;max-width:65ch}
+p{max-width:68ch}
+.goals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:.8rem 0 0}
+.goal{background:var(--panel);border-radius:10px;padding:12px 14px;min-width:0}
+.goal .lab{font-size:.72rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.goal .val{font-size:1.8rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.15;margin-top:4px}
+.goal.red .val{color:var(--accent-fg)}
+.routine{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:.6rem}
+.routine .r{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:10px 14px;border-top:1px solid var(--line)}
+.routine .r:first-child{border-top:0}
+.routine .h{font-weight:700;font-variant-numeric:tabular-nums;color:var(--accent-fg);font-size:.92rem}
+.routine .t b{display:block}
+.routine .t span{color:var(--muted);font-size:.92rem}
+details.week{margin-top:1.4rem;border-top:3px solid var(--fg)}
+details.week>summary{cursor:pointer;list-style:none;padding:12px 0;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+details.week>summary::-webkit-details-marker{display:none}
+details.week>summary h3{margin:0;font-size:1.2rem}
+details.week>summary small{color:var(--muted);font-weight:500}
+details.week>summary::after{content:"▾";margin-left:auto;color:var(--soft)}
+details.week:not([open])>summary::after{content:"▸"}
+.day{border:1px solid var(--line);border-radius:10px;margin:10px 0;overflow:hidden}
+.day.event{border-color:var(--accent)}
+.day.off{opacity:.65}
+.dayhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 14px;background:var(--panel);font-weight:700}
+.day.event .dayhead{background:var(--accent);color:#fff}
+.dayhead .prog{font-weight:600;font-size:.85rem;color:var(--muted)}
+.day.event .dayhead .prog{color:#fff}
+.task{display:grid;grid-template-columns:28px 84px minmax(0,1fr);gap:8px;padding:10px 14px;border-top:1px solid var(--line);align-items:start}
+.task:first-of-type{border-top:0}
+.task input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--accent)}
+.task .hr{font-weight:700;font-size:.88rem;font-variant-numeric:tabular-nums;color:var(--accent-fg);padding-top:2px}
+.task .tt{font-weight:600}
+.task .dd{color:var(--muted);font-size:.92rem;margin-top:2px}
+.task .out{font-size:.85rem;margin-top:4px;color:var(--ok);font-weight:600}
+.task.done .tt{text-decoration:line-through;color:var(--soft)}
+.task label{cursor:pointer}
+.msg{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px}
+.msg .head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.msg p{margin:.45rem 0 0}
+button.copy{font:inherit;font-size:.82rem;font-weight:600;border:1px solid var(--line);background:var(--bg);color:var(--fg);border-radius:6px;padding:5px 10px;cursor:pointer}
+button.copy:hover{border-color:var(--accent)}
+button.copy:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.tbl{overflow-x:auto;margin-top:.6rem}
+table{border-collapse:collapse;width:100%;font-size:.92rem;min-width:520px}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--line)}
+th{font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td:first-child{font-weight:600}
+.quote{border-left:4px solid var(--accent);padding:10px 16px;margin:1rem 0 0;background:var(--panel);border-radius:0 8px 8px 0;max-width:68ch}
+ul,ol{padding-left:1.2rem}
+li{margin:.3rem 0}
+.note{font-size:.88rem;color:var(--muted)}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 7px;border-radius:4px;background:var(--panel);color:var(--muted);margin-left:6px;vertical-align:middle}
+footer{color:var(--soft);font-size:.85rem;padding-block:1rem 2rem}
+@media (max-width:700px){
+  .goals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .routine .r{grid-template-columns:minmax(0,1fr);gap:2px}
+  .task{grid-template-columns:28px minmax(0,1fr)}
+  .task .hr{grid-column:2;padding-top:0}
+  .task .body{grid-column:2}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">PresconIA · Plan de trabajo · Diciembre de 2026</div>
+    <h1>Reuniones agendadas, <span>crédito cargado</span></h1>
+    <p class="lead">Que la gente agende una reunión, que <b>Nadia</b> la tome y que el cliente <b>cargue crédito de DONNA</b> (desde US$ 30) en esa misma reunión. Evento clave: <b>CAMARCO, miércoles 2/12</b>.</p>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Secciones">
+  <div class="wrap">
+    <a href="#nadia" data-view="nadia">Tareas de Nadia</a>
+    <a href="#hernan" data-view="hernan">Tareas de Hernán</a>
+    <a href="#plan" data-view="plan">Plan general</a>
+    <a href="#mensajes" data-view="mensajes">Mensajes y guion</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ========== NADIA ========== -->
+<div id="v-nadia" data-panel="nadia">
+  <h2>Tareas de Nadia</h2>
+  <p class="sub">Tiempo completo, de 9 a 18. Tildá cada tarea al terminarla (las tildes quedan guardadas en este celular).</p>
+  <div class="goals">
+    <div class="goal"><div class="lab">Mensajes por semana</div><div class="val">100</div></div>
+    <div class="goal"><div class="lab">Agendadas por semana</div><div class="val">15</div></div>
+    <div class="goal"><div class="lab">Reuniones por semana</div><div class="val">10</div></div>
+    <div class="goal red"><div class="lab">Cargas por semana</div><div class="val">3–4</div></div>
+  </div>
+
+  <h3>Rutina de todos los días (desde el jueves 3/12)</h3>
+  <div class="routine">
+    <div class="r"><div class="h">9:00–9:15</div><div class="t"><b>Abrir la planilla</b><span>Ver las reuniones de hoy y los seguimientos que vencen hoy.</span></div></div>
+    <div class="r"><div class="h">9:15–10:30</div><div class="t"><b>20 mensajes</b><span>10 a personas que reaccionaron a los posts de Hernán y 10 a conexiones nuevas. Desde tu LinkedIn y por WhatsApp si hay número. Cada uno se anota en la planilla.</span></div></div>
+    <div class="r"><div class="h">10:30–13:00</div><div class="t"><b>Reuniones</b><span>Turnos de 30 minutos con 15 de margen: 10:30, 11:15 y 12:00.</span></div></div>
+    <div class="r"><div class="h">14:00–16:15</div><div class="t"><b>Reuniones</b><span>Turnos: 14:00, 14:45 y 15:30.</span></div></div>
+    <div class="r"><div class="h">16:15–17:00</div><div class="t"><b>Seguimientos</b><span>Recordatorio a las reuniones de mañana. Segundo mensaje a quienes no respondieron en 3 días. Mensaje a quienes tuvieron reunión y no cargaron.</span></div></div>
+    <div class="r"><div class="h">17:00–17:30</div><div class="t"><b>Videos</b><span>Edición o publicación según el día.</span></div></div>
+    <div class="r"><div class="h">17:30–18:00</div><div class="t"><b>Cierre del día</b><span>Planilla al día y resumen a Hernán por WhatsApp: mensajes enviados, respuestas, agendadas, reuniones hechas y cargas (con monto).</span></div></div>
+  </div>
+
+  <div id="nadia-days"></div>
+</div>
+
+<!-- ========== HERNÁN ========== -->
+<div id="v-hernan" data-panel="hernan" hidden>
+  <h2>Tareas de Hernán</h2>
+  <p class="sub">Boto Mariani es la prioridad: estas tareas van antes del trabajo, en el almuerzo, a la noche y el fin de semana.</p>
+  <div class="goals">
+    <div class="goal"><div class="lab">Invitaciones por semana</div><div class="val">100</div></div>
+    <div class="goal"><div class="lab">Comentarios por semana</div><div class="val">50</div></div>
+    <div class="goal"><div class="lab">Posts por semana</div><div class="val">5</div></div>
+    <div class="goal red"><div class="lab">Reuniones grandes</div><div class="val">1–2</div></div>
+  </div>
+
+  <h3>Rutina de todos los días hábiles</h3>
+  <div class="routine">
+    <div class="r"><div class="h">7:30–8:00</div><div class="t"><b>15 invitaciones en LinkedIn</b><span>Primero a quienes reaccionaron a tus posts; después la búsqueda del día (plan MKT-LINKEDIN-001).</span></div></div>
+    <div class="r"><div class="h">Almuerzo</div><div class="t"><b>5 comentarios</b><span>En las cuentas grandes de la lista. Pasale capturas a Claude si querés el texto.</span></div></div>
+    <div class="r"><div class="h">20:00–20:30</div><div class="t"><b>5 comentarios más</b><span>Y responder todos los comentarios de tu post del día.</span></div></div>
+    <div class="r"><div class="h">20:30–21:00</div><div class="t"><b>Leer el resumen de Nadia</b><span>Responder sus dudas y pasarle a quién derivar las reuniones grandes.</span></div></div>
+    <div class="r"><div class="h">21:00–21:30</div><div class="t"><b>Reunión grande (si hay)</b><span>Solo empresas grandes o pliegos complejos que Nadia te derive.</span></div></div>
+  </div>
+
+  <div id="hernan-days"></div>
+</div>
+
+<!-- ========== PLAN GENERAL ========== -->
+<div id="v-plan" data-panel="plan" hidden>
+  <h2>Metas de diciembre</h2>
+  <p class="sub">Son metas, no un pronóstico: todavía no hay historial de conversión. Diciembre tiene 3 semanas útiles (30/11 al 18/12); el martes 8 es feriado.</p>
+  <div class="goals">
+    <div class="goal"><div class="lab">Contactos</div><div class="val">100</div></div>
+    <div class="goal"><div class="lab">Agendadas</div><div class="val">45</div></div>
+    <div class="goal"><div class="lab">Reuniones hechas</div><div class="val">30</div></div>
+    <div class="goal red"><div class="lab">Cargan crédito</div><div class="val">10</div></div>
+  </div>
+
+  <h2>El recorrido del cliente</h2>
+  <ol>
+    <li><b>Contenido:</b> posts de LinkedIn, videos y blog.</li>
+    <li><b>Invitación:</b> "Te armo tu primer presupuesto en vivo".</li>
+    <li><b>Reunión de 30 minutos con Nadia</b>, por videollamada.</li>
+    <li><b>Carga de crédito</b> en la misma reunión.</li>
+    <li><b>Seguimiento a los 3 días:</b> ¿lo usó?, ¿necesita ayuda?</li>
+  </ol>
+  <div class="quote"><b>La reunión no es una demo.</b> Es "traé un proyecto tuyo y DONNA te lo presupuesta mientras mirás".</div>
+
+  <h2>Evento CAMARCO · miércoles 2/12</h2>
+  <p>La regla del día: <b>nadie se va sin una reunión agendada con día y hora</b>. Nadia la carga en el celular delante de la persona. Pregunta para abrir: <b>"¿Cuánto tardás hoy en armar un presupuesto?"</b>. El detalle de la preparación está en las tareas de cada uno.</p>
+
+  <h2>Planilla de seguimiento</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Columna</th><th>Qué va</th></tr></thead>
+    <tbody>
+      <tr><td>Fecha</td><td>Día del primer contacto</td></tr>
+      <tr><td>Nombre y cargo</td><td>Persona de contacto</td></tr>
+      <tr><td>Empresa</td><td>Y qué tipo de obra hace</td></tr>
+      <tr><td>Teléfono / LinkedIn</td><td>Por dónde se le escribe</td></tr>
+      <tr><td>Origen</td><td>CAMARCO · LinkedIn · video · web</td></tr>
+      <tr><td>Estado</td><td>Contactado · agendado · reunión hecha · cargó · perdido · enero</td></tr>
+      <tr><td>Monto cargado</td><td>US$</td></tr>
+      <tr><td>Próximo paso y fecha</td><td>Qué hay que hacer y cuándo</td></tr>
+      <tr><td>Motivo si se perdió</td><td>Precio, no confía, no tiene obra, otro</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>Decisiones pendientes de Hernán</h2>
+  <ol>
+    <li><b>Oferta de diciembre:</b> ¿hay incentivo por cargar en la reunión (por ejemplo, crédito extra en la primera carga)?</li>
+    <li><b>Cuenta para las reuniones:</b> ¿con qué cuenta de PresconIA y con cuánto crédito trabaja Nadia los presupuestos en vivo?</li>
+    <li><b>Página para agendar:</b> pasarla a 30 minutos y al mensaje de DONNA con crédito antes del 2/12.</li>
+    <li><b>Evento CAMARCO:</b> confirmar formato y horario (stand, charla o ronda de negocios).</li>
+  </ol>
+</div>
+
+<!-- ========== MENSAJES ========== -->
+<div id="v-mensajes" data-panel="mensajes" hidden>
+  <h2>Mensajes</h2>
+  <p class="sub">Copiar, cambiar lo que está entre corchetes y adaptarlo a la persona. Nunca mandarlos iguales.</p>
+  <div id="msgs"></div>
+
+  <h2>Guion de la reunión de 30 minutos</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>Minutos</th><th>Qué pasa</th></tr></thead>
+    <tbody>
+      <tr><td>0 a 5</td><td>Preguntar: qué obras hacen, cómo presupuestan hoy, cuánto tardan, qué les cuesta más (precios viejos, horas, errores).</td></tr>
+      <tr><td>5 a 20</td><td><b>Su proyecto en DONNA.</b> Cargar lo que trajo: pliego, plano, Excel o una descripción. DONNA avisa el costo antes de leer. Mostrar el presupuesto con APU, materiales con precio y fuente, y el cronograma.</td></tr>
+      <tr><td>20 a 25</td><td>Precio: crédito desde US$ 30, sin abono; paga solo lo que usa. Compararlo con las horas que le ahorra a él.</td></tr>
+      <tr><td>25 a 30</td><td><b>Cierre:</b> "¿Lo cargamos ahora y te dejo el presupuesto armado?" Si no, fecha concreta para volver a hablar.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Objeciones</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Si dice</th><th>Respuesta</th></tr></thead>
+    <tbody>
+      <tr><td>"Es caro."</td><td>¿Cuántas horas te lleva un presupuesto? A tu costo por hora, US$ 30 se pagan con la primera hora que te ahorra.</td></tr>
+      <tr><td>"No confío en la IA."</td><td>Cada precio tiene fuente y fecha, y el presupuesto queda editable: decidís vos.</td></tr>
+      <tr><td>"Lo veo en enero."</td><td>Perfecto, agendemos ya la reunión de enero: ¿te va la semana del 5 o la del 12?</td></tr>
+      <tr><td>"Tengo que consultarlo."</td><td>¿Con quién? Si querés, hacemos una segunda reunión de 15 minutos con esa persona.</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+</main>
+<footer class="wrap">PresconIA · Plan comercial de diciembre de 2026 · Hernán y Nadia</footer>
+
+<script>
+var N = {
+"Semana 1 · 30/11 al 4/12 · CAMARCO": [
+ ["Lunes 30/11", "", [
+  ["9:00","Leer este plan completo","Anotar todas las dudas y mandárselas a Hernán en un solo mensaje.","Dudas enviadas"],
+  ["9:45","Armar la planilla de seguimiento","En Google Sheets, con las columnas de la pestaña Plan general. Compartirla con Hernán con permiso de edición.","Planilla compartida"],
+  ["10:45","Terminar el diseño de las tarjetas y encargar 150 (retiro el martes)","150 para llegar a 100 contactos. Que tengan: el código QR a presconia.com/agendar-demo, tu nombre y tu WhatsApp, y una frase como \"Traé tu obra: DONNA te la presupuesta en 30 minutos\". Mostrarle el diseño a Hernán antes de imprimir.","Tarjetas encargadas"],
+  ["12:00","Probar la página para agendar desde el celular","Agendar una reunión de prueba, ver que llegue el correo de confirmación y cancelarla. Anotar todo lo que falle o confunda.","Lista de fallas a Hernán"],
+  ["14:00","Lista de 30 constructoras y desarrolladoras de AMBA","Buscarlas en LinkedIn y entre los socios de CAMARCO. Para cada una: empresa, nombre de contacto, cargo y canal (LinkedIn o WhatsApp). Cargarlas en la planilla con origen CAMARCO.","30 filas en la planilla"],
+  ["16:30","Poner a punto tu perfil de LinkedIn","Foto, titular \"Nadia Quiroga · PresconIA · Presupuestos de obra con IA\" y conectar con Hernán.","Perfil listo"],
+  ["17:30","Cierre del día","Resumen a Hernán.",""]]],
+ ["Martes 1/12", "", [
+  ["9:00","Mensaje a las 30 constructoras de la lista","Uno por uno, con el mensaje \"Antes de CAMARCO\". Anotar en la planilla a quién se le escribió.","30 mensajes enviados"],
+  ["11:00","Practicar la reunión con DONNA","Hacer 2 presupuestos de prueba (una vivienda y un galpón) cronometrando cada uno. Quedan guardados como ejemplos para mostrar en el evento.","2 presupuestos de ejemplo"],
+  ["14:00","Retirar las tarjetas e imprimir 30 hojas de una página","La hoja la manda Hernán el lunes a la noche.","Material impreso"],
+  ["16:00","Armar el kit del evento","Tarjetas, hojas, celular cargado, batería externa, planilla abierta en el celular y la página para agendar en favoritos.","Kit listo"],
+  ["20:30","Ensayo con Hernán (30 min, videollamada)","Presentación de 30 segundos, pregunta de apertura y cómo agendar en el momento.","Ensayo hecho"]]],
+ ["Miércoles 2/12", "event", [
+  ["Antes","Llegar 30 minutos antes del inicio","Ubicar dónde conviene estar y probar la señal del celular.",""],
+  ["Evento","Agendar en el momento","Cada persona interesada: abrir la página para agendar y cargar la reunión delante de ella, con día y hora. Meta: 15 reuniones agendadas.","15 agendadas"],
+  ["Evento","Anotar cada contacto en la planilla","Nombre, empresa, teléfono, tipo de obra y cuándo licita la próxima. Aunque no agende. Cada tarjeta que se entrega, a cambio de un contacto anotado.","Todos los contactos cargados (meta del mes: 100)"],
+  ["Evento","Sacar al menos 10 fotos","Stand, charlas y conversaciones, para el post de Hernán.","10 fotos"],
+  ["Al cierre","Mandar el conteo a Hernán","Cuántos contactos, cuántas reuniones agendadas.",""]]],
+ ["Jueves 3/12", "", [
+  ["9:00","Seguimiento a todos los contactos del evento que no agendaron","Mensaje \"Después de CAMARCO\". Ofrecer dos horarios concretos.","Mensajes enviados"],
+  ["10:30","Reuniones agendadas","Según la rutina diaria.",""],
+  ["14:00","Pasar a Hernán las 5 mejores fotos","Para el post del evento.","5 fotos enviadas"],
+  ["16:15","Recordatorio a las reuniones del viernes","Mensaje \"Recordatorio\".",""],
+  ["17:30","Cierre del día","Planilla y resumen a Hernán.",""]]],
+ ["Viernes 4/12", "", [
+  ["9:00","Rutina diaria","Mensajes, reuniones y seguimientos.",""],
+  ["16:00","Resumen de la semana","Cuántos hay en cada estado de la planilla y por qué se perdieron los perdidos.","Resumen escrito"],
+  ["17:00","Revisión semanal con Hernán (15 min)","Qué mensaje respondió mejor y qué cambiar la semana que viene.",""]]],
+ ["Sábado 5/12", "", [
+  ["10:00","Grabar el video 1 con Hernán (2 horas)","Vos a cámara. El guion lo prepara Claude y lo aprueba Hernán.","Video 1 grabado"]]]
+],
+"Semana 2 · 7 al 11/12": [
+ ["Lunes 7/12", "", [
+  ["9:00","Rutina diaria","",""],
+  ["17:00","Editar el video 1","Formato vertical para Instagram y TikTok, y horizontal para LinkedIn.","Video 1 editado"]]],
+ ["Martes 8/12", "off", [["—","Feriado","",""]]],
+ ["Miércoles 9/12", "", [
+  ["9:00","Rutina diaria","",""],
+  ["12:00","Publicar el video 1","En Instagram, TikTok y tu LinkedIn. Avisarle a Hernán para que lo comparta.","Video publicado"],
+  ["17:00","Responder los comentarios del video","Si alguien pregunta, ofrecerle la reunión.",""]]],
+ ["Jueves 10/12", "", [
+  ["9:00","Rutina diaria","",""],
+  ["16:15","Llamar a todos los que cargaron crédito","¿Lo usaron? ¿Necesitan ayuda? Anotar lo que digan.","Llamadas hechas"]]],
+ ["Viernes 11/12", "", [
+  ["9:00","Rutina diaria","",""],
+  ["16:00","Resumen de la semana","",""],
+  ["17:00","Revisión semanal con Hernán (15 min)","",""]]]
+],
+"Semana 3 · 14 al 18/12 · cierre fuerte": [
+ ["Lunes 14/12", "", [
+  ["9:00","Mensaje a todos los que tuvieron reunión y no cargaron","Mensaje \"Reunión sin carga\".","Mensajes enviados"],
+  ["10:30","Rutina diaria","",""],
+  ["17:00","Editar el video 2","",""]]],
+ ["Martes 15/12", "", [["9:00","Rutina diaria","",""]]],
+ ["Miércoles 16/12", "", [
+  ["9:00","Rutina diaria","",""],
+  ["12:00","Publicar el video 2","Mismos canales que el video 1.","Video publicado"]]],
+ ["Jueves 17/12", "", [
+  ["9:00","Rutina diaria","",""],
+  ["16:15","Agendar enero","A todos los de estado \"enero\": reunión con fecha concreta entre el 5 y el 16 de enero.","Reuniones de enero agendadas"]]],
+ ["Viernes 18/12", "", [
+  ["9:00","Rutina diaria","",""],
+  ["15:00","Informe del mes","Números finales por estado, total cargado en US$, motivos de pérdida y 3 aprendizajes.","Informe enviado"],
+  ["17:00","Revisión del mes con Hernán (30 min)","",""]]]
+],
+"Semanas 4 y 5 · 21 al 31/12 · seguimiento": [
+ ["Lunes 21 y martes 22/12", "", [
+  ["9:00","Llamar a todos los que cargaron","¿Lo usaron? Pedir un testimonio de dos frases con el mensaje \"Testimonio\".","Testimonios"],
+  ["14:00","Completar la agenda de enero","",""]]],
+ ["23 al 31/12", "off", [["—","Solo seguimiento mínimo","Responder a quien escriba. Fiestas.",""]]]
+]};
+
+var H = {
+"Semana 1 · 30/11 al 4/12 · CAMARCO": [
+ ["Domingo 29/11", "", [
+  ["Hoy","Compartir esta página con Nadia","Menú Compartir de la página: acceso para cualquiera con el enlace, o invitarla con su correo.","Nadia la abre en el celular"],
+  ["Hoy","Darle a Nadia acceso a una cuenta de PresconIA con crédito","Para que practique y haga los presupuestos en vivo en las reuniones.","Cuenta lista"]]],
+ ["Lunes 30/11", "", [
+  ["7:30","15 invitaciones en LinkedIn","",""],
+  ["20:00","Aprobar la hoja de una página","La prepara Claude: qué hace DONNA, qué recibe, cuánto cuesta y un caso con números. Mandarla a Nadia para imprimir.","Hoja aprobada"],
+  ["20:30","Corregir la página para agendar","Con Claude: 30 minutos y el mensaje de DONNA con crédito. Incluir lo que Nadia encontró al probarla.","Página corregida"],
+  ["21:15","Confirmar formato y horario del evento","Y pedir en Boto Mariani el tiempo libre del miércoles.","Horario confirmado"],
+  ["21:30","Responder las dudas de Nadia","",""]]],
+ ["Martes 1/12", "", [
+  ["7:30","Invitaciones y post previo al evento","\"Mañana estamos en CAMARCO. Si vas, escribime y te muestro DONNA con un proyecto tuyo.\" Claude lo redacta.","Post publicado"],
+  ["Almuerzo","5 comentarios","",""],
+  ["20:30","Ensayo con Nadia (30 min)","",""]]],
+ ["Miércoles 2/12", "event", [
+  ["Evento","Hablar con la gente y derivar a Nadia","Pregunta de apertura y, si hay interés: \"Nadia te agenda ahora\".",""],
+  ["Evento","Anotar las empresas grandes","Las que querés atender vos.",""],
+  ["Noche","Conectar en LinkedIn con todos los contactos del día","","Invitaciones enviadas"]]],
+ ["Jueves 3/12", "", [
+  ["7:30","Rutina diaria","",""],
+  ["20:00","Post del evento","Con las fotos de Nadia y una idea concreta que salió de las charlas. Claude lo redacta.","Post publicado"]]],
+ ["Viernes 4/12", "", [
+  ["7:30","Rutina diaria","",""],
+  ["18:30","Revisión semanal con Nadia (15 min)","",""]]],
+ ["Sábado 5 y domingo 6/12", "", [
+  ["Sábado","Grabar el video 1 con Nadia","Guion de Claude, aprobado por vos el viernes.","Video 1 grabado"],
+  ["Domingo","Aprobar las notas de la semana 2","Revisar la vista previa de la cola de publicaciones.","Semana programada"]]]
+],
+"Semana 2 · 7 al 11/12": [
+ ["Lunes 7/12", "", [["7:30","Rutina diaria","",""]]],
+ ["Martes 8/12", "off", [["—","Feriado","Opcional: atrasos de comentarios.",""]]],
+ ["Miércoles 9/12", "", [
+  ["7:30","Rutina diaria","",""],
+  ["12:00","Compartir el video 1 de Nadia en tu LinkedIn","Con un texto propio de dos líneas.",""]]],
+ ["Jueves 10/12", "", [["7:30","Rutina diaria","",""]]],
+ ["Viernes 11/12", "", [
+  ["7:30","Rutina diaria","",""],
+  ["18:30","Revisión semanal (15 min)","Decidir qué mensaje se sigue usando y cuál se cambia.",""]]],
+ ["Sábado 12 y domingo 13/12", "", [
+  ["Sábado","Grabar el video 2","",""],
+  ["Domingo","Aprobar las notas de la semana 3 y el post de aprendizajes","",""]]]
+],
+"Semana 3 · 14 al 18/12 · cierre fuerte": [
+ ["Lunes 14/12", "", [
+  ["7:30","Rutina diaria","",""],
+  ["8:30","Post con lo aprendido en las reuniones","Sin nombres de clientes, o con su permiso. Claude lo redacta.","Post publicado"]]],
+ ["Martes 15 a jueves 17/12", "", [["7:30","Rutina diaria","",""]]],
+ ["Viernes 18/12", "", [
+  ["7:30","Rutina diaria","",""],
+  ["18:30","Revisión del mes con Nadia (30 min)","Con el informe del mes.",""]]]
+],
+"Semanas 4 y 5 · 21 al 31/12 · seguimiento": [
+ ["28 al 30/12", "", [["Libre","Preparar el plan de enero con Claude","Con los números de diciembre.","Plan de enero"]]]
+]};
+
+var MSGS = [
+ ["Antes de CAMARCO","Hola, [nombre]. ¿Vas mañana a CAMARCO? Vamos a estar con PresconIA. Si querés, te muestro en 10 minutos cómo DONNA arma un presupuesto con APU a partir de tus planos o tu pliego. Avisame y nos encontramos."],
+ ["Después de CAMARCO","Hola, [nombre]. Nos vimos en CAMARCO. ¿Te va el jueves o el viernes para pasar tu proyecto por DONNA? Son 30 minutos y te queda el presupuesto armado."],
+ ["A una conexión nueva de LinkedIn","Hola, [nombre]. Gracias por conectar. Vi que estás en [empresa / tipo de obra]. Te hago una pregunta corta: ¿cuánto tardan hoy en armar un presupuesto? Lo pregunto porque con DONNA, la asistente de PresconIA, le cargás el pliego o los planos y te devuelve el presupuesto con APU. Si querés, en 30 minutos lo probamos con un proyecto tuyo."],
+ ["A alguien que reaccionó a una nota","Hola, [nombre]. Vi que te interesó la nota de [tema]. Ese análisis lo armamos con DONNA, la asistente de presupuestos de PresconIA. Si tenés una obra para presupuestar, te muestro cómo lo hace con tu proyecto, en 30 minutos."],
+ ["Recordatorio (el día anterior)","Hola, [nombre]. Te recuerdo nuestra reunión de mañana a las [hora]. Si podés, traé un proyecto para presupuestar (planos, pliego, Excel o una descripción) así lo armamos en vivo. El enlace es: [enlace]."],
+ ["Seguimiento (3 días sin respuesta)","[Nombre], ¿pudiste ver esto? Si este mes no tenés obra para presupuestar, decime y te escribo en enero."],
+ ["Reunión sin carga","Hola, [nombre]. ¿Pudiste pensar lo de DONNA? Si tenés una obra para presupuestar antes de fin de año, cargás desde US$ 30 y te ayudo a armar el primer presupuesto. Si preferís, lo dejamos para enero y te agendo ya."],
+ ["Testimonio","Hola, [nombre]. ¿Cómo te fue con DONNA? Si te sirvió, ¿me escribís dos frases sobre cuánto tiempo te ahorró? Lo usaríamos en LinkedIn, con tu nombre o sin él, como prefieras."]
+];
+
+function store(){try{return JSON.parse(localStorage.getItem('pc-dic-done')||'{}')}catch(e){return {}}}
+function save(s){try{localStorage.setItem('pc-dic-done',JSON.stringify(s))}catch(e){}}
+var done = store();
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function render(data, el, who){
+  var html='', wi=0;
+  Object.keys(data).forEach(function(week){
+    html+='<details class="week" open><summary><h3>'+esc(week)+'</h3></summary>';
+    data[week].forEach(function(d, di){
+      var cls=d[1]?' '+d[1]:'';
+      var tasks=d[2], dayId=who+'-'+wi+'-'+di;
+      html+='<div class="day'+cls+'" data-day="'+dayId+'"><div class="dayhead"><span>'+esc(d[0])+'</span><span class="prog"></span></div>';
+      tasks.forEach(function(t, ti){
+        var id=dayId+'-'+ti, ck=done[id]?' checked':'';
+        html+='<div class="task'+(done[id]?' done':'')+'"><input type="checkbox" id="'+id+'"'+ck+' aria-label="Hecha: '+esc(t[1])+'"><div class="hr">'+esc(t[0])+'</div><div class="body"><label for="'+id+'"><div class="tt">'+esc(t[1])+'</div></label>'+(t[2]?'<div class="dd">'+esc(t[2])+'</div>':'')+(t[3]?'<div class="out">Entrega: '+esc(t[3])+'</div>':'')+'</div></div>';
+      });
+      html+='</div>';
+    });
+    html+='</details>'; wi++;
+  });
+  el.innerHTML=html;
+  el.querySelectorAll('.day').forEach(prog);
+}
+function prog(day){
+  var b=day.querySelectorAll('input'), n=0; b.forEach(function(x){if(x.checked)n++});
+  day.querySelector('.prog').textContent=n+' de '+b.length;
+}
+document.addEventListener('change',function(e){
+  if(e.target.type!=='checkbox')return;
+  done[e.target.id]=e.target.checked; if(!e.target.checked)delete done[e.target.id]; save(done);
+  e.target.closest('.task').classList.toggle('done',e.target.checked);
+  prog(e.target.closest('.day'));
+});
+render(N, document.getElementById('nadia-days'), 'n');
+render(H, document.getElementById('hernan-days'), 'h');
+
+var mh='';
+MSGS.forEach(function(m,i){mh+='<div class="msg"><div class="head"><b>'+esc(m[0])+'</b><button class="copy" type="button" id="cp'+i+'">Copiar</button></div><p>'+esc(m[1])+'</p></div>';});
+document.getElementById('msgs').innerHTML=mh;
+document.querySelectorAll('button.copy').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var p=btn.closest('.msg').querySelector('p');
+    function sel(){var r=document.createRange();r.selectNodeContents(p);var s=window.getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Seleccionado';}
+    try{navigator.clipboard.writeText(p.textContent).then(function(){btn.textContent='Copiado';setTimeout(function(){btn.textContent='Copiar'},1800)},sel)}catch(e){sel()}
+  });
+});
+
+var views=['nadia','hernan','plan','mensajes'];
+function show(){
+  var v=(location.hash||'').slice(1); if(views.indexOf(v)<0)v='nadia';
+  document.querySelectorAll('[data-panel]').forEach(function(p){p.hidden=p.getAttribute('data-panel')!==v});
+  document.querySelectorAll('nav.tabs a').forEach(function(a){if(a.getAttribute('data-view')===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+}
+window.addEventListener('hashchange',show); show();
+</script>
+
+</body>
+</html>
